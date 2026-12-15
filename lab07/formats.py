@@ -5,7 +5,7 @@ def csv_to_records(text: str) -> list[dict]:
     if not text:
         return []
 
-    lines = text.split('\n')
+    lines = [line for line in text.split('\n') if line.strip()]
     if not lines:
         return []
 
@@ -34,9 +34,9 @@ def csv_to_records(text: str) -> list[dict]:
 
 
 def auto_to_type(value: str):
-    if value.lower() == 'true':
+    if value.lower() in ('true', 'yes'):
         return True
-    if value.lower() == 'false':
+    if value.lower() == ('false', 'no'):
         return False
 
     try:
@@ -45,7 +45,7 @@ def auto_to_type(value: str):
         pass
 
     try:
-        return float(value)
+        return float(value.replace(',', '.'))
     except ValueError:
         pass
 
@@ -77,6 +77,7 @@ def parse_settings(lines: list[str]) -> dict:
             continue
 
         key, value = [i.strip() for i in line.split(':')]
+        print(key, value)
         res[key] = auto_to_type(value)
 
     try:
@@ -85,7 +86,9 @@ def parse_settings(lines: list[str]) -> dict:
         pass
     
     return res
-
+print(parse_settings(["# отчёт", "title: Отчёт за март", "decimals: 3,5", "active: true",
+                "columns:", "  - город", "  - цена"]))
+# {"title": "Отчёт за март", "decimals": 1, "active": True, "columns": ["город", "цена"]}
 
 def merge_by_key(rows: list[dict], extra: dict, key: str = id) -> list[dict]:
         res = []
