@@ -68,6 +68,8 @@ def parse_settings(lines: list[str]) -> dict:
         if line[0] == '#':
             continue
 
+        line = line.split('#')[0].strip()
+
         if line == 'columns:':
             columns = []
             f = 1
