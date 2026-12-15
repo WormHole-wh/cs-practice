@@ -18,7 +18,7 @@ def csv_to_records(text: str) -> list[dict]:
         if not line:
             continue
 
-        values = [value.strip() for value in line.split(',')]
+        values = [value.strip() for value in line]
         if len(values) < len_titles:
             values += [''] * (len_titles - len(values))
         elif len(values) > len_titles:
@@ -53,6 +53,9 @@ def auto_to_type(value: str):
 
 
 def parse_settings(lines: list[str]) -> dict:
+    if not lines:
+        return dict()
+
     res = dict()
     f = 0
 
@@ -76,8 +79,11 @@ def parse_settings(lines: list[str]) -> dict:
         key, value = [i.strip() for i in line.split(':')]
         res[key] = auto_to_type(value)
 
-    res['columns'] = columns
-
+    try:
+        res['columns'] = columns
+    except:
+        pass
+    
     return res
 
 
