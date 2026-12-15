@@ -54,38 +54,41 @@ def auto_to_type(value: str):
 
 def parse_settings(lines: list[str]) -> dict:
     if not lines:
-        return dict()
+        return {}
 
-    res = dict()
-    f = 0
+    res = {}
+    current_list = None
 
     for line in lines:
         line = line.strip()
 
+        if not line or line.startswith('#'):
+            continue
+
+        line = line.split('#', 1)[0].strip()
+
         if not line:
             continue
 
-        if line[0] == '#':
+        if line.startswith('- '):
+            if current_list is not None:
+                res[current_list].append(
+                    auto_to_type(line[2:].strip())
+                )
             continue
 
-        line = line.split('#')[0].strip()
-
-        if line == 'columns:':
-            columns = []
-            f = 1
-
-        if f and line[0] == '-':
-            columns.append(auto_to_type(line[1:].strip()))
+        if ':' not in line:
             continue
 
-        key, value = [i.strip() for i in line.split(':')]
-        res[key] = auto_to_type(value)
+        key, value = [i.strip() for i in line.split(':', 1)]
 
-    try:
-        res['columns'] = columns
-    except:
-        pass
-    
+        if not value:
+            res[key] = []
+            current_list = key
+        else:
+            res[key] = auto_to_type(value)
+            current_list = None
+
     return res
 
 
