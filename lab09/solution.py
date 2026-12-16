@@ -6,12 +6,15 @@ def make_hours() -> list[int]:
 
 
 def vector_report(values: list[float]) -> dict:
-    values = np.asarray(values)
-    return {'third': values[2].item(),
-            'last': values[-1].item(),
-            'middle': values[len(values)//4:-len(values)//4].tolist(),
-            'every_second': values[::2].tolist(),
-            'reversed': values[::-1].tolist()}
+    arr = np.asarray(values, dtype=float)
+
+    return {
+        "third": arr[2].item(),
+        "last": arr[-1].item(),
+        "middle": arr[2:6].tolist(),
+        "every_second": arr[::2].tolist(),
+        "reversed": arr[::-1].tolist(),
+    }
 
 
 def change_vector(values: list[float]) -> list[float]:
