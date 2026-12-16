@@ -14,7 +14,10 @@ def vector_report(values: list[float]) -> dict:
 
 
 def change_vector(values: list[float]) -> list[float]:
-    pass
+    res = values.copy()
+    res[1:4] = 99
+    res[::2] = -1
+    return res
 
 
 def cap_above(values: list[float], limit: float) -> list[float]:
