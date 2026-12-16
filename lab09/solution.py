@@ -1,9 +1,16 @@
+import numpy as np
+
+
 def make_hours() -> list[int]:
-    pass
+    return list(np.arange(0, 22, 3))
 
 
-def vector_report(values: list[float]) -> list[float]:
-    pass
+def vector_report(values: list[float]) -> dict:
+    return {'third': values[2],
+            'last': values[-1],
+            'middle': values[len(values)//4:-len(values)//4],
+            'every_second': values[::2],
+            'reversed': values[::-1]}
 
 
 def change_vector(values: list[float]) -> list[float]:
